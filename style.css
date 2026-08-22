@@ -1,0 +1,451 @@
+/* 
+  Nicka Jane Bacsa — Sophisticated Black × Gold Portfolio Design System
+  Balanced dark palette with natural section variation & refined contrast
+*/
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+}
+
+/* 
+  =============================================================
+  DARK GLASS & AMBIENT TECH BACKGROUND ENGINE
+  Faint Grid Overlay + Radial Spotlights + Multi-Layer Depth
+  =============================================================
+*/
+
+/* Subtle Fixed Ambient Technical Grid Overlay (Low Opacity) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    radial-gradient(circle, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 36px 36px, 72px 72px, 72px 72px;
+  opacity: 0.85;
+}
+
+/* Section Background Variations with Ambient Depth & Radial Glow */
+.sec-pitch-black {
+  position: relative;
+  background: 
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(212, 175, 55, 0.05), transparent 70%),
+    linear-gradient(180deg, #0d0d10 0%, #09090b 100%);
+}
+
+.sec-dark-charcoal {
+  position: relative;
+  background: 
+    radial-gradient(ellipse 65% 55% at 85% 30%, rgba(212, 175, 55, 0.035), transparent 70%),
+    linear-gradient(180deg, #121216 0%, #0e0e11 100%);
+}
+
+.sec-dark-slate {
+  position: relative;
+  background: 
+    radial-gradient(ellipse 65% 55% at 15% 70%, rgba(212, 175, 55, 0.04), transparent 70%),
+    linear-gradient(180deg, #16161c 0%, #111116 100%);
+}
+
+.sec-warm-dark {
+  position: relative;
+  background: 
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(212, 175, 55, 0.045), transparent 75%),
+    linear-gradient(180deg, #141318 0%, #0f0e12 100%);
+}
+
+/* 
+  =============================================================
+  SMOOTH VERTICAL SECTION-TO-SECTION ENTRANCE TRANSITION
+  Subtle 25px bottom-to-top slide + soft fade-in
+  =============================================================
+*/
+section {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+section.section-visible,
+section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 
+  =============================================================
+  SUBTLE SCROLL REVEAL & GOLD LINE REVEAL ENGINE
+  =============================================================
+*/
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Delay Utilities */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Gold Line Expand Reveal */
+.gold-line-reveal {
+  position: relative;
+  display: inline-block;
+}
+
+.gold-line-reveal::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, #f59e0b 50%, rgba(212, 175, 55, 0.15) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-line-reveal.revealed::after {
+  transform: scaleX(1);
+}
+
+/* Gold Button Shimmer & Elevation */
+a.btn-gold-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a.btn-gold-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -4px rgba(212, 175, 55, 0.35);
+}
+
+a.btn-gold-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.75s ease;
+}
+
+a.btn-gold-glow:hover::before {
+  left: 140%;
+}
+
+/* 
+  =============================================================
+  UNIVERSAL SUBTLE MICRO-INTERACTION (2-3px LIFT + GOLD ACCENT)
+  =============================================================
+  Applies to compact UI elements: skill tags, pills, service items,
+  tool items, certification badges, contact cards & buttons.
+*/
+@media (hover: hover) and (pointer: fine) {
+  
+  /* Smooth transition for all compact tags, pills, badges & buttons */
+  span.rounded,
+  span.rounded-lg,
+  span.rounded-xl,
+  span.rounded-full,
+  .gold-badge,
+  .pill-tag,
+  .skill-badge,
+  .tag-badge,
+  .free-tool-item,
+  .cert-card-hover,
+  .service-card-item,
+  .contact-option-card,
+  ul.space-y-2.5 > li,
+  ul.space-y-2 > li,
+  ul.space-y-1.5 > li,
+  .p-3.rounded-lg,
+  .p-4.rounded-xl,
+  .wf-step-card {
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Micro-Lift + Gold Highlight + Soft Shadow on Hover */
+  span.rounded:hover,
+  span.rounded-lg:hover,
+  span.rounded-xl:hover,
+  span.rounded-full:hover,
+  .gold-badge:hover,
+  .pill-tag:hover,
+  .skill-badge:hover,
+  .tag-badge:hover {
+    transform: translateY(-2.5px);
+    border-color: rgba(212, 175, 55, 0.45) !important;
+    background-color: rgba(212, 175, 55, 0.08) !important;
+    box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.5), 0 0 10px -2px rgba(212, 175, 55, 0.14) !important;
+  }
+
+  /* Compact Card & Service Item Lift */
+  .p-3.rounded-lg:hover,
+  .p-4.rounded-xl:hover,
+  .wf-step-card:hover,
+  ul.space-y-2.5 > li:hover,
+  ul.space-y-2 > li:hover,
+  ul.space-y-1.5 > li:hover {
+    transform: translateY(-3px);
+    border-color: rgba(212, 175, 55, 0.45) !important;
+    background-color: rgba(212, 175, 55, 0.06) !important;
+    box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.6), 0 0 12px -2px rgba(212, 175, 55, 0.12) !important;
+  }
+}
+
+/* 
+  =============================================================
+  UNIVERSAL REFINED GOLD LIFT HOVER EFFECT (CARDS & CONTAINERS)
+  =============================================================
+*/
+.card-base,
+.card-charcoal,
+.cert-card-hover,
+.gold-card-hover {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, border-color, box-shadow;
+}
+
+.card-base {
+  background-color: rgba(23, 23, 28, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-base:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.5) !important;
+  box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.6), 0 0 18px -2px rgba(212, 175, 55, 0.15) !important;
+}
+
+.card-charcoal {
+  background-color: rgba(28, 28, 34, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-charcoal:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.55) !important;
+  box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.7), 0 0 18px -2px rgba(212, 175, 55, 0.18) !important;
+}
+
+/* Refined Gold Accent Badge */
+.gold-badge {
+  background-color: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: #d4af37;
+}
+
+/* Certificate Badge Image Zoom Effect */
+.cert-card-hover:hover .cert-badge-img {
+  transform: scale(1.08);
+}
+
+.cert-card-hover:hover .cert-verify-btn {
+  background-color: #d4af37;
+  color: #09090b;
+  border-color: #d4af37;
+}
+
+/* Navigation Scroll Blur State */
+header.scrolled {
+  background-color: rgba(9, 9, 11, 0.92);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  border-bottom-color: rgba(212, 175, 55, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-pulse,
+  .animate-ping,
+  .wf-step-card.active,
+  .card-base,
+  .card-charcoal {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* 
+  =============================================================
+  FREE-FLOATING BORDERLESS TOOLS SHOWCASE (NO CARDS / NO BOXES)
+  =============================================================
+*/
+.free-tool-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.5rem;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  user-select: none;
+}
+
+.free-tool-item:hover {
+  transform: translateY(-3px);
+}
+
+.free-tool-item img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.free-tool-item:hover img {
+  transform: scale(1.12);
+}
+
+.free-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 0.85rem 0;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.free-marquee-track-left {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  width: max-content;
+  animation: freeMarqueeLeft 42s linear infinite;
+}
+
+.free-marquee-track-right {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  width: max-content;
+  animation: freeMarqueeRight 46s linear infinite;
+}
+
+.free-marquee-wrap:hover .free-marquee-track-left,
+.free-marquee-wrap:hover .free-marquee-track-right {
+  animation-play-state: paused;
+}
+
+@keyframes freeMarqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes freeMarqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* Continuous Gentle Floating Effect */
+@keyframes floatFreely {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.float-free-1 {
+  animation: floatFreely 5s ease-in-out infinite;
+}
+
+.float-free-2 {
+  animation: floatFreely 6.2s ease-in-out 1.2s infinite;
+}
+
+.float-free-3 {
+  animation: floatFreely 5.6s ease-in-out 2.4s infinite;
+}
+
+/* 
+  =============================================================
+  VA WORK SAMPLES WORKSPACE MOCKUPS
+  =============================================================
+*/
+.va-mockup-card {
+  background-color: #121215;
+  border: 1px solid rgba(39, 39, 42, 0.8);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.va-mockup-card:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.85);
+}
+
+.mockup-window-header {
+  background-color: #09090b;
+  border-bottom: 1px solid rgba(39, 39, 42, 0.7);
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

@@ -1,0 +1,2 @@
+/Certificates/*   /certificates/:splat   200
+/tools/*          /Tools/:splat          200
